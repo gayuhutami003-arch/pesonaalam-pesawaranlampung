@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#153d34">
+    <meta name="description" content="Jelajahi keindahan wisata alam Pesawaran, Lampung.">
+
+    <title>PESONA | Pesawaran dalam Nuansa Alam</title>
+    <link rel="icon" href="pict/logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.css">
+    <link rel="stylesheet" href="style.css">
+
+    <script defer src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.js"></script>
+    <script defer src="script.js"></script>
+</head>
+
+<body>
+
+    <!-- ANIMASI PEMBUKA -->
+    <div class="preloader" id="preloader" aria-hidden="true">
+        <div class="loader-content">
+            <div class="loader-logo">
+                <img src="pict/logo.png" alt="">
+            </div>
+            <strong>PESONA</strong>
+            <small>Pesawaran dalam Nuansa Alam</small>
+            <div class="loader-track"><span></span></div>
+        </div>
+    </div>
+
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <a class="skip-link" href="#destinations"
+        data-en="Skip to destinations">
+        Langsung ke destinasi
+    </a>
+
+    <!-- NAVIGASI -->
+    <header class="header" id="header">
+        <div class="container navbar">
+
+            <a href="#home" class="brand">
+                <img src="pict/logo.png" alt="Logo PESONA">
+                <div class="brand-text">
+                    <strong>PESONA</strong>
+                    <small>Pesawaran dalam Nuansa Alam</small>
+                </div>
+            </a>
+
+            <nav class="nav-menu" id="navMenu" aria-label="Navigasi utama">
+                <a href="#home" class="active" data-en="Home">Beranda</a>
+                <a href="#about" data-en="About">Tentang</a>
+                <a href="#destinations" data-en="Destinations">Destinasi</a>
+                <a href="#gallery" data-en="Gallery">Galeri</a>
+                <a href="#map" data-en="Map">Peta</a>
+            </nav>
+
+            <div class="nav-actions">
+
+                <div class="language-control">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"/>
+                        <ellipse cx="12" cy="12" rx="4" ry="9"/>
+                        <path d="M3 12h18"/>
+                    </svg>
+
+                    <select id="language" aria-label="Pilih bahasa">
+                        <option value="id">ID</option>
+                        <option value="en">EN</option>
+                    </select>
+                </div>
+
+                <button class="menu-toggle" id="menuToggle"
+                    type="button"
+                    aria-label="Buka menu"
+                    aria-expanded="false"
+                    aria-controls="navMenu">
+                    <span></span>
+                    <span></span>
+                </button>
+
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- BERANDA — LEBIH COMPACT -->
+        <section class="hero" id="home">
+
+            <div class="hero-media">
+                <img src="pict/ikon.jpeg" id="heroImage"
+                    alt="" fetchpriority="high">
+            </div>
+
+            <div class="hero-overlay"></div>
+
+            <div class="container hero-inner">
+                <div class="hero-content">
+
+                    <span class="eyebrow light hero-enter">
+                        LAMPUNG — INDONESIA
+                    </span>
+
+                    <h1>
+                        <span class="hero-enter" data-en="Discover the beauty">
+                            Temukan keindahan
+                        </span>
+                        <em class="hero-enter" data-en="of Pesawaran.">
+                            alam Pesawaran.
+                        </em>
+                    </h1>
+
+                    <p class="hero-enter"
+                        data-en="Discover tropical islands, beautiful beaches and extraordinary natural landscapes.">
+                        Jelajahi pulau tropis, pantai eksotis,
+                        dan keindahan alam yang tak terlupakan.
+                    </p>
+
+                    <div class="hero-actions hero-enter">
+                        <a href="#destinations" class="button button-gold"
+                            data-en="Explore destinations ↗">
+                            Jelajahi destinasi ↗
+                        </a>
+
+                        <a href="#gallery" class="button button-glass"
+                            data-en="View gallery">
+                            Lihat galeri
+                        </a>
+                    </div>
+
+                </div>
+
+                <div class="hero-location hero-enter">
+                    <span data-en="YOUR NEXT DESTINATION">
+                        DESTINASI BERIKUTNYA
+                    </span>
+                    <strong>Pesawaran</strong>
+                    <small>Lampung, Indonesia</small>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- EMPAT KATEGORI -->
+        <section class="container experience-section">
+            <div class="experience-grid">
+
+                <a href="#destinations" class="experience-card reveal"
+                    data-jump="pulau">
+                    <img src="pict/pahawang.jpg" alt="" loading="lazy">
+                    <div class="experience-text">
+                        <small>01</small>
+                        <h3 data-en="Islands">Pulau</h3>
+                        <span data-en="3 destinations">3 destinasi</span>
+                    </div>
+                    <span class="round-arrow">↗</span>
+                </a>
+
+                <a href="#destinations" class="experience-card reveal"
+                    data-jump="pantai">
+                    <img src="pict/sari-ringgung.jpg" alt="" loading="lazy">
+                    <div class="experience-text">
+                        <small>02</small>
+                        <h3 data-en="Beaches">Pantai</h3>
+                        <span data-en="4 destinations">4 destinasi</span>
+                    </div>
+                    <span class="round-arrow">↗</span>
+                </a>
+
+                <a href="#destinations" class="experience-card reveal"
+                    data-jump="air-terjun">
+                    <img src="pict/ciupang.jpg" alt="" loading="lazy">
+                    <div class="experience-text">
+                        <small>03</small>
+                        <h3 data-en="Waterfalls">Air Terjun</h3>
+                        <span data-en="5 destinations">5 destinasi</span>
+                    </div>
+                    <span class="round-arrow">↗</span>
+                </a>
+
+                <a href="#destinations" class="experience-card reveal"
+                    data-jump="alam">
+                    <img src="pict/betung.jpeg" alt="" loading="lazy">
+                    <div class="experience-text">
+                        <small>04</small>
+                        <h3 data-en="Nature">Alam</h3>
+                        <span data-en="4 destinations">4 destinasi</span>
+                    </div>
+                    <span class="round-arrow">↗</span>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- TENTANG -->
+        <section class="section" id="about">
+            <div class="container about-grid">
+
+                <div class="about-visual reveal">
+                    <div class="about-image">
+                        <img src="pict/pahawang.jpg"
+                            alt="Pulau Pahawang" loading="lazy">
+                    </div>
+                    <div class="about-small-image">
+                        <img src="pict/kelagian.jpg"
+                            alt="Pulau Kelagian" loading="lazy">
+                    </div>
+                    <small class="photo-credit"
+                        data-en="THE NATURAL BEAUTY OF PESAWARAN">
+                        KEINDAHAN ALAM PESAWARAN
+                    </small>
+                </div>
+
+                <div class="about-content reveal">
+                    <span class="eyebrow" data-en="GET TO KNOW PESAWARAN">
+                        MENGENAL PESAWARAN
+                    </span>
+
+                    <h2>
+                        <span data-en="Closer to">Lebih dekat</span><br>
+                        <em data-en="nature.">dengan alam.</em>
+                    </h2>
+
+                    <p class="lead"
+                        data-en="Every journey begins with a sense of wonder.">
+                        Setiap perjalanan dimulai dari rasa ingin tahu.
+                    </p>
+
+                    <p data-en="Pesawaran offers tropical seas, captivating beaches, hidden waterfalls and lush natural landscapes.">
+                        Pesawaran menawarkan perpaduan laut tropis,
+                        pantai yang memikat, air terjun tersembunyi,
+                        dan bentang alam yang hijau.
+                    </p>
+
+                    <p data-en="PESONA helps you discover beautiful destinations, reference prices and travel locations in one digital guide.">
+                        PESONA hadir untuk membantu kamu menemukan
+                        destinasi, informasi tarif, dan lokasi wisata
+                        dalam satu panduan digital.
+                    </p>
+
+                    <div class="stats">
+                        <div>
+                            <strong id="totalDestinations">16</strong>
+                            <small data-en="Destinations">Destinasi wisata</small>
+                        </div>
+                        <div>
+                            <strong>04</strong>
+                            <small data-en="Categories">Kategori wisata</small>
+                        </div>
+                    </div>
+
+                    <a href="#destinations" class="text-link"
+                        data-en="Discover more ↗">
+                        Jelajahi lebih jauh ↗
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- DESTINASI -->
+        <section class="section destinations" id="destinations">
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <div>
+                        <span class="eyebrow" data-en="YOUR NEXT ADVENTURE">
+                            PETUALANGAN BERIKUTNYA
+                        </span>
+                        <h2>
+                            <span data-en="Discover">Jelajahi</span>
+                            <em data-en="destinations.">destinasi.</em>
+                        </h2>
+                    </div>
+
+                    <p data-en="Find your favourite destinations, reference prices and locations before your visit.">
+                        Temukan destinasi favoritmu, informasi tarif,
+                        dan lokasi sebelum berkunjung.
+                    </p>
+                </div>
+
+                <div class="explorer-toolbar">
+
+                    <div class="filters" id="filters">
+                        <button type="button" data-filter="all"
+                            aria-pressed="true" data-en="All">Semua</button>
+                        <button type="button" data-filter="pulau"
+                            aria-pressed="false" data-en="Islands">Pulau</button>
+                        <button type="button" data-filter="pantai"
+                            aria-pressed="false" data-en="Beaches">Pantai</button>
+                        <button type="button" data-filter="air-terjun"
+                            aria-pressed="false" data-en="Waterfalls">Air Terjun</button>
+                        <button type="button" data-filter="alam"
+                            aria-pressed="false" data-en="Nature">Alam</button>
+                        <button type="button" data-filter="saved"
+                            aria-pressed="false" data-en="♡ Favourites">♡ Favorit</button>
+                    </div>
+
+                    <div class="search-tools">
+                        <label class="search-box">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="10.5" cy="10.5" r="6.5"/>
+                                <path d="m16 16 5 5"/>
+                            </svg>
+                            <input type="search" id="search"
+                                placeholder="Cari destinasi..."
+                                data-placeholder-en="Search destinations..."
+                                aria-label="Cari destinasi">
+                        </label>
+
+                        <select id="sort" aria-label="Urutkan destinasi">
+                            <option value="default" data-en="Recommended">
+                                Rekomendasi
+                            </option>
+                            <option value="az" data-en="Name A–Z">
+                                Nama A–Z
+                            </option>
+                            <option value="za" data-en="Name Z–A">
+                                Nama Z–A
+                            </option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="result-row">
+                    <strong id="count" aria-live="polite"></strong>
+                    <small data-en="Reference prices · Subject to change">
+                        Tarif referensi · Dapat berubah
+                    </small>
+                </div>
+
+                <div class="destination-grid" id="cards"></div>
+
+                <div class="empty-state" id="empty" hidden>
+                    <h3 data-en="No destinations found">
+                        Destinasi belum ditemukan
+                    </h3>
+                    <p data-en="Try another keyword or category.">
+                        Coba kata kunci atau kategori lainnya.
+                    </p>
+                    <button type="button" id="reset"
+                        class="button button-dark"
+                        data-en="Show all destinations">
+                        Lihat semua destinasi
+                    </button>
+                </div>
+
+                <div class="load-more">
+                    <button type="button" id="more"
+                        class="button button-outline"
+                        data-en="Explore more ↓" hidden>
+                        Lihat destinasi lainnya ↓
+                    </button>
+                </div>
+
+                <noscript>Aktifkan JavaScript untuk melihat katalog wisata.</noscript>
+
+            </div>
+        </section>
+
+        <!-- BANNER KUTIPAN -->
+        <section class="quote-banner">
+            <img src="pict/ikon.jpeg" alt="" loading="lazy">
+            <div class="quote-overlay"></div>
+
+            <div class="container quote-content reveal">
+                <span class="eyebrow light"
+                    data-en="THE NATURAL BEAUTY OF LAMPUNG">
+                    PESONA ALAM LAMPUNG
+                </span>
+
+                <h2>
+                    <span data-en='"Nature always finds a way'>
+                        "Alam selalu punya cara
+                    </span><br>
+                    <span data-en="to make us">
+                        untuk membuat kita
+                    </span>
+                    <em data-en='fall in love."'>jatuh cinta."</em>
+                </h2>
+
+                <p data-en="Pesawaran, where natural beauty meets serenity.">
+                    Pesawaran, tempat keindahan alam
+                    bertemu dengan ketenangan.
+                </p>
+            </div>
+        </section>
+
+        <!-- GALERI -->
+        <section class="section" id="gallery">
+            <div class="container">
+
+                <div class="section-heading reveal">
+                    <div>
+                        <span class="eyebrow" data-en="THROUGH OUR LENS">
+                            DALAM BINGKAI LENSA
+                        </span>
+                        <h2>
+                            <span data-en="Portraits of">Potret</span>
+                            <em data-en="nature.">keindahan.</em>
+                        </h2>
+                    </div>
+                    <p data-en="Discover the beauty of Pesawaran through photographs.">
+                        Keindahan Pesawaran dalam sebuah koleksi foto.
+                        Pilih gambar untuk melihatnya lebih dekat.
+                    </p>
+                </div>
+
+                <div class="gallery-grid" id="galleryGrid"></div>
+
+            </div>
+        </section>
+
+        <!-- PETA MODERN -->
+        <section class="section map-section" id="map">
+            <div class="container map-layout">
+
+                <!-- KONTEN KIRI -->
+                <div class="map-content reveal">
+
+                    <span class="eyebrow light" data-en="FIND THE LOCATION">
+                        TEMUKAN LOKASINYA
+                    </span>
+
+                    <h2>
+                        <span data-en="Explore">Jelajahi</span><br>
+                        <em>Pesawaran.</em>
+                    </h2>
+
+                    <p data-en="Discover Pesawaran through our interactive map. Select a destination to explore its location.">
+                        Jelajahi keindahan alam Pesawaran melalui
+                        peta interaktif. Pilih destinasi untuk
+                        mengetahui lokasinya.
+                    </p>
+
+                    <div class="map-destinations" id="mapList"></div>
+
+                    <a id="mapLink"
+                        class="button button-gold"
+                        href="https://www.google.com/maps/search/?api=1&amp;query=Pesawaran+Lampung"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-en="Open Google Maps ↗">
+                        Buka Google Maps ↗
+                    </a>
+
+                    <small class="map-note"
+                        data-en="Map markers indicate reference locations.">
+                        Penanda peta merupakan lokasi referensi.
+                    </small>
+
+                </div>
+
+                <!-- PETA KANAN -->
+                <div class="map-visual reveal">
+
+                    <div class="map-frame">
+
+                        <div id="pesonaMap"
+                            aria-label="Peta interaktif Pesawaran">
+                        </div>
+
+                        <!-- KONTROL PETA -->
+                        <div class="map-toolbar">
+
+                            <button type="button" id="resetMap"
+                                class="map-reset"
+                                aria-label="Tampilkan semua lokasi"
+                                title="Tampilkan semua lokasi">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="6"/>
+                                    <path d="M12 2v5M12 17v5M2 12h5M17 12h5"/>
+                                </svg>
+                            </button>
+
+                            <div class="map-layer-control">
+                                <button type="button" data-style="light"
+                                    aria-pressed="true" data-en="Map">Peta</button>
+                                <button type="button" data-style="dark"
+                                    aria-pressed="false" data-en="Dark">Gelap</button>
+                                <button type="button" data-style="satellite"
+                                    aria-pressed="false" data-en="Satellite">Satelit</button>
+                            </div>
+
+                        </div>
+
+                        <div id="mapStatus" class="map-status" role="status">
+                            <p id="mapStatusText"></p>
+                            <button type="button" id="retryMap"
+                                class="button button-dark"
+                                data-en="Reload map" hidden>
+                                Muat ulang peta
+                            </button>
+                        </div>
+
+                        <!-- KARTU LOKASI MENGAMBANG -->
+                        <div id="mapSelection" class="map-selection" hidden></div>
+
+                    </div>
+
+                    <div class="map-legend">
+                        <span>
+                            <i style="--pin:#168d89"></i>
+                            <span data-en="Islands">Pulau</span>
+                        </span>
+                        <span>
+                            <i style="--pin:#c69a4c"></i>
+                            <span data-en="Beaches">Pantai</span>
+                        </span>
+                        <span>
+                            <i style="--pin:#397eaf"></i>
+                            <span data-en="Waterfalls">Air Terjun</span>
+                        </span>
+                        <span>
+                            <i style="--pin:#56854b"></i>
+                            <span data-en="Nature">Alam</span>
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER COMPACT -->
+    <footer class="footer">
+        <div class="container">
+
+            <div class="footer-top">
+
+                <div class="footer-brand">
+                    <a href="#home" class="brand">
+                        <img src="pict/logo.png" alt="">
+                        <div class="brand-text">
+                            <strong>PESONA</strong>
+                            <small>Pesawaran dalam Nuansa Alam</small>
+                        </div>
+                    </a>
+
+                    <p data-en="Discover the natural beauty of Pesawaran, Lampung, Indonesia.">
+                        Jelajahi keindahan alam Pesawaran,
+                        Lampung, Indonesia.
+                    </p>
+                </div>
+
+                <div class="footer-links">
+                    <h3 data-en="Explore">Jelajahi</h3>
+                    <a href="#home" data-en="Home">Beranda</a>
+                    <a href="#about" data-en="About">Tentang</a>
+                    <a href="#destinations" data-en="Destinations">Destinasi</a>
+                    <a href="#gallery" data-en="Gallery">Galeri</a>
+                </div>
+
+                <div class="footer-links">
+                    <h3 data-en="Categories">Kategori</h3>
+                    <a href="#destinations" data-jump="pulau" data-en="Islands">Pulau</a>
+                    <a href="#destinations" data-jump="pantai" data-en="Beaches">Pantai</a>
+                    <a href="#destinations" data-jump="air-terjun" data-en="Waterfalls">Air Terjun</a>
+                    <a href="#destinations" data-jump="alam" data-en="Nature">Alam</a>
+                </div>
+
+                <div class="footer-links">
+                    <h3 data-en="Location">Lokasi</h3>
+                    <a href="#map" data-en="Tourism map ↗">Peta wisata ↗</a>
+                    <span>Lampung, Indonesia</span>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <span>© <span id="year">2026</span> PESONA.</span>
+                <span data-en="Explore nature. Preserve its beauty.">
+                    Jelajahi alam. Jaga keindahannya.
+                </span>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- DETAIL WISATA MINIMALIS -->
+    <dialog id="detail" class="detail-dialog" aria-labelledby="detailTitle">
+        <button type="button" id="detailClose"
+            class="close-button" aria-label="Tutup detail">×</button>
+        <div id="detailBody"></div>
+    </dialog>
+
+    <!-- GALERI FULLSCREEN -->
+    <dialog id="lightbox" class="lightbox" aria-label="Galeri foto">
+        <button type="button" id="photoClose"
+            class="close-button" aria-label="Tutup galeri">×</button>
+
+        <figure>
+            <img id="photo" alt="">
+            <figcaption>
+                <strong id="photoCaption"></strong>
+                <div class="photo-controls">
+                    <button type="button" id="photoPrev"
+                        aria-label="Foto sebelumnya">←</button>
+                    <span id="photoNumber"></span>
+                    <button type="button" id="photoNext"
+                        aria-label="Foto berikutnya">→</button>
+                </div>
+            </figcaption>
+        </figure>
+    </dialog>
+
+    <div id="toast" class="toast" role="status"></div>
+
+    <a href="#home" class="back-top" id="backTop"
+        aria-label="Kembali ke atas" hidden>↑</a>
+
+</body>
+</html>
